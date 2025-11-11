@@ -1,0 +1,31 @@
+.suggestion-card {
+  background: linear-gradient(120deg, #e3f0ff 0%, #f2fff7 100%);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(102, 126, 234, 0.06);
+  margin-bottom: 30px;
+}
+
+.suggestion-card h2 {
+  color: #667eea;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.suggestion-card ul {
+  list-style-type: disc;
+  padding-left: 18px;
+  font-size: 16px;
+  color: #222;
+}
+
+.suggestion-card li {
+  margin-bottom: 11px;
+  line-height: 1.5;
+}
+
+.loading {
+  color: #667eea;
+  font-size: 15px;
+}
