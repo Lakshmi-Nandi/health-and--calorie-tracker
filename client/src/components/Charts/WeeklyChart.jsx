@@ -109,7 +109,7 @@ const WeeklyChart = ({ token }) => {
 
   const chartOptions = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
         position: 'top',
@@ -119,8 +119,15 @@ const WeeklyChart = ({ token }) => {
         }
       },
       title: {
-        display: true,
-        font: { size: 16, weight: 'bold' }
+        display: false
+      }
+    },
+    layout: {
+      padding: {
+        top: 10,
+        bottom: 10,
+        left: 8,
+        right: 8
       }
     },
     scales: {

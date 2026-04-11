@@ -19,6 +19,13 @@ const Navigation = ({ user, onLogout, currentPage, onNavigate }) => {
           >
             Log Food
           </button>
+          {/* ✅ NEW: Profile Link */}
+          <button 
+            className={`nav-btn ${currentPage === 'profile' ? 'active' : ''}`}
+            onClick={() => onNavigate('profile')}
+          >
+            Profile
+          </button>
         </div>
 
         <div className="navbar-user-section">

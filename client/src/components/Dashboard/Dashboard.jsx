@@ -5,6 +5,10 @@ import '../Charts/WeeklyChart.css';
 import SuggestionCard from '../Suggestions/SuggestionCard';
 import '../Suggestions/SuggestionCard.css';
 import Chatbot from '../Chatbot/Chatbot';
+import { Line, Pie } from 'react-chartjs-2';
+import { Chart, CategoryScale, LinearScale, PointElement, LineElement, ArcElement, Tooltip, Legend } from 'chart.js';
+
+Chart.register(CategoryScale, LinearScale, PointElement, LineElement, ArcElement, Tooltip, Legend);
 
 
 
@@ -61,6 +65,23 @@ const Dashboard = ({ user, token, onRefresh }) => {
 
   const remainingCalories = (user?.dailyCalorieGoal || 2000) - totals.calories;
   const progressPercentage = (totals.calories / (user?.dailyCalorieGoal || 2000)) * 100;
+
+  // Chart data
+  const totalMacroCalories = (totals.protein * 4) + (totals.carbs * 4) + (totals.fats * 9);
+  const carbPercent = totalMacroCalories > 0 ? Math.round((totals.carbs * 4 / totalMacroCalories) * 100) : 0;
+  const fatPercent = totalMacroCalories > 0 ? Math.round((totals.fats * 9 / totalMacroCalories) * 100) : 0;
+  const proteinPercent = totalMacroCalories > 0 ? Math.round((totals.protein * 4 / totalMacroCalories) * 100) : 0;
+
+  const macroData = {
+    labels: ['Carbs', 'Fats', 'Proteins'],
+    datasets: [
+      {
+        data: [carbPercent, fatPercent, proteinPercent],
+        backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56'],
+        hoverOffset: 30,
+      },
+    ],
+  };
 
   return (
     <div className="dashboard">
@@ -120,14 +141,34 @@ const Dashboard = ({ user, token, onRefresh }) => {
         </div>
       </div>
 
+      {/* Charts Container */}
+      <div className="charts-wrapper">
+        <section className="chart-card">
+          <div className="chart-card-header">
+            <h2>Today's Macro Breakdown (%)</h2>
+          </div>
+          <div className="chart-card-body">
+            <Pie
+              data={macroData}
+              options={{
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } },
+              }}
+            />
+          </div>
+        </section>
+
+        <section className="chart-card weekly-card">
+          <div className="chart-card-header">
+            <h2>Weekly Insights</h2>
+          </div>
+          <WeeklyChart token={token} />
+        </section>
+      </div>
+
       {/* AI Suggestion */}
       <SuggestionCard token={token} />
-      
 
-      {/* Weekly Charts */}
-      <WeeklyChart token={token} />
-
-      {/* Recent Meals */}
       <div className="recent-meals">
         <h2>Today's Meals</h2>
         {todayLogs.length === 0 ? (

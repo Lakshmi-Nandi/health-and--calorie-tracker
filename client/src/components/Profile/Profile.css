@@ -1,0 +1,614 @@
+.profile-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.profile-header h1 {
+  font-size: 28px;
+  color: #667eea;
+  margin: 0;
+}
+
+/* ============================================
+   MAIN CONTENT - TWO COLUMN LAYOUT
+   ============================================ */
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ============================================
+   SECTION CARDS - BOX STYLE
+   ============================================ */
+
+.profile-section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.profile-section h2 {
+  font-size: 18px;
+  color: #333;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #667eea;
+}
+
+.section-description {
+  font-size: 13px;
+  color: #666;
+  margin: 0 0 15px 0;
+  line-height: 1.4;
+}
+
+/* ============================================
+   FORM STYLES - COMPACT
+   ============================================ */
+
+.profile-form {
+  display: contents; /* Makes grid items direct children */
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input.disabled-input {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  color: #999;
+}
+
+/* Two columns within a section */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* ============================================
+   VIEW MODE - INFO ROWS
+   ============================================ */
+
+.profile-view {
+  display: contents;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-weight: 600;
+  color: #666;
+  font-size: 13px;
+}
+
+.info-row .value {
+  color: #333;
+  text-transform: capitalize;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ============================================
+   DAILY GOALS - COMPACT GRID
+   ============================================ */
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.goal-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: transform 0.3s;
+}
+
+.goal-card:hover {
+  transform: translateY(-3px);
+}
+
+.goal-card .goal-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.goal-card .goal-label {
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* ============================================
+   SMART CALCULATOR - FULL WIDTH
+   ============================================ */
+
+.recommendations-section {
+  grid-column: 1 / -1; /* Spans both columns */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.recommendations-section h2 {
+  color: white;
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.recommendation-description {
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 15px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.recommendation-hint {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+/* ============================================
+   RECOMMENDATIONS RESULT - COMPACT
+   ============================================ */
+
+.recommendations-result {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.recommendations-result h3 {
+  color: white;
+  margin: 0 0 12px 0;
+  font-size: 16px;
+}
+
+.recommendations-result h4 {
+  color: white;
+  margin: 15px 0 10px 0;
+  font-size: 15px;
+}
+
+.recommendation-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.info-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.info-label {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 5px;
+}
+
+.info-value {
+  display: block;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.info-value.highlight {
+  font-size: 22px;
+  color: #ffd700;
+}
+
+/* Macro recommendations - horizontal */
+.macro-recommendations {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.macro-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.macro-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.macro-name {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 5px;
+}
+
+.macro-value {
+  display: block;
+  font-weight: 700;
+  font-size: 20px;
+  color: black;
+  margin-bottom: 3px;
+}
+
+.macro-percent {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.recommendation-note {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 10px 0 0 0;
+  text-align: center;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-edit {
+  background-color: #667eea;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-calculate {
+  background: white;
+  color: #667eea;
+  font-weight: 600;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.btn-calculate:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+.btn-calculate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-apply {
+  background: #10b981;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-apply:hover:not(:disabled) {
+  background: #059669;
+}
+
+.btn-apply:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-save {
+  background-color: #10b981;
+  color: white;
+  flex: 1;
+}
+
+.btn-save:hover {
+  background-color: #059669;
+}
+
+.btn-cancel {
+  background-color: #ef4444;
+  color: white;
+  flex: 1;
+}
+
+.btn-cancel:hover {
+  background-color: #dc2626;
+}
+
+/* Form actions - spans both columns */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* ============================================
+   MESSAGES
+   ============================================ */
+
+.message {
+  grid-column: 1 / -1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+.message.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #ef4444;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 18px;
+  color: #666;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .profile-content {
+    grid-template-columns: 1fr; /* Stack on tablets */
+  }
+
+  .recommendation-info {
+    grid-template-columns: 1fr;
+  }
+
+  .macro-recommendations {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 15px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .profile-header h1 {
+    font-size: 24px;
+  }
+
+  .profile-content {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+/* ============================================
+   EDIT MODE - OPTIMIZED LAYOUT
+   ============================================ */
+
+.profile-form {
+  display: contents;
+}
+
+/* Left column - Basic Information */
+.profile-section.basic-info {
+  grid-column: 1;
+}
+
+/* Right column - Daily Goals */
+.profile-section.daily-goals {
+  grid-column: 2;
+}
+
+/* Full width - Smart Calculator */
+.profile-section.recommendations-section {
+  grid-column: 1 / -1;
+}
+
+/* Full width - Form Actions */
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+/* Compact form groups in edit mode */
+.profile-form .form-group {
+  margin-bottom: 12px;
+}
+
+.profile-form .form-group label {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.profile-form .form-group input,
+.profile-form .form-group select {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+/* Two items side by side within a section */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Compact section headers in edit mode */
+.profile-form .profile-section h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+}
+
+/* ============================================
+   RESPONSIVE - EDIT MODE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  /* Stack to single column on tablets */
+  .profile-section.basic-info,
+  .profile-section.daily-goals {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Two-column grid */
+.profile-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Form uses grid contents */
+.profile-form {
+  display: contents;
+}
+
+/* Left column */
+.profile-section.basic-info {
+  grid-column: 1;
+}
+
+/* Right column */
+.profile-section.daily-goals {
+  grid-column: 2;
+}
+
+/* Full width sections */
+.profile-section.recommendations-section,
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+/* View mode also uses grid */
+.profile-view {
+  display: contents;
+}

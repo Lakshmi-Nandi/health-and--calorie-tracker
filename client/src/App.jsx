@@ -4,7 +4,9 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './components/Dashboard/Dashboard';
 import FoodLogForm from './components/FoodLog/FoodLogForm';
+import Profile from './components/Profile/Profile';
 import Navigation from './components/Navigation/Navigation';
+
 
 
 function App() {
@@ -146,6 +148,15 @@ function App() {
               refreshDashboard();
               setPage('dashboard');
             }}
+          />
+        )}
+        
+        {/* ✅ NEW: Profile Page */}
+        {page === 'profile' && token && user && (
+          <Profile 
+            user={user}
+            token={token}
+            onRefresh={refreshDashboard}
           />
         )}
       </main>
